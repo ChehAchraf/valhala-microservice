@@ -2,6 +2,8 @@
 spring:
   application:
     name: config-server-service
+  profiles:
+    active: native
   cloud:
     config:
       server:
