@@ -23,11 +23,6 @@ public class VideoRequest {
 
     private String thumbnailUrl;
 
-    /**
-     * Must be a YouTube embed URL in the format:
-     * https://www.youtube.com/embed/{videoId}
-     * Example: https://www.youtube.com/embed/dQw4w9WgXcQ
-     */
     @Pattern(
         regexp = "^https://www\\.youtube\\.com/embed/[\\w-]+$",
         message = "trailerUrl must be a valid YouTube embed URL (e.g. https://www.youtube.com/embed/videoId)"

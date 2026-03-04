@@ -27,10 +27,8 @@ public class Video {
 
     private String thumbnailUrl;
 
-    // Must be a YouTube embed URL: https://www.youtube.com/embed/{videoId}
     private String trailerUrl;
 
-    // Duration in minutes
     private Integer duration;
 
     private Integer releaseYear;
@@ -41,11 +39,9 @@ public class Video {
     @Enumerated(EnumType.STRING)
     private VideoCategory category;
 
-    // Rating from 0.0 to 10.0
     private Double rating;
 
     private String director;
 
-    // Comma-separated list of cast members
     private String cast;
 }

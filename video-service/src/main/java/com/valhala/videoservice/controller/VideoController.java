@@ -20,10 +20,6 @@ public class VideoController {
 
     private final VideoService videoService;
 
-    // -------------------------
-    //  Core CRUD Endpoints
-    // -------------------------
-
     @PostMapping
     public ResponseEntity<VideoResponse> createVideo(@Valid @RequestBody VideoRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(videoService.createVideo(request));
@@ -50,10 +46,6 @@ public class VideoController {
         videoService.deleteVideo(id);
         return ResponseEntity.noContent().build();
     }
-
-    // -------------------------
-    //  Filter / Search Endpoints
-    // -------------------------
 
     @GetMapping("/type/{type}")
     public ResponseEntity<List<VideoResponse>> getVideosByType(@PathVariable VideoType type) {
