@@ -1,6 +1,7 @@
 package com.valhala.userservice.controller;
 
 import com.valhala.userservice.dto.request.WatchHistoryRequest;
+import com.valhala.userservice.dto.response.WatchHistoryDetailedResponse;
 import com.valhala.userservice.dto.response.WatchHistoryResponse;
 import com.valhala.userservice.service.WatchHistoryService;
 import jakarta.validation.Valid;
@@ -28,6 +29,11 @@ public class WatchHistoryController {
         return ResponseEntity.ok(watchHistoryService.getHistoryByUser(userId));
     }
 
+    @GetMapping("/user/{userId}/detailed")
+    public ResponseEntity<List<WatchHistoryDetailedResponse>> getDetailedHistoryByUser(@PathVariable Long userId) {
+        return ResponseEntity.ok(watchHistoryService.getDetailedHistoryByUser(userId));
+    }
+
     @PatchMapping("/{historyId}/progress")
     public ResponseEntity<WatchHistoryResponse> updateProgress(
             @PathVariable Long historyId,
@@ -36,3 +42,4 @@ public class WatchHistoryController {
         return ResponseEntity.ok(watchHistoryService.updateProgress(historyId, progressTime, completed));
     }
 }
+
